@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Jessica's Portfolio</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #e0f7ff; padding: 20px; }
+    button { cursor:pointer; border-radius:5px; padding:5px 10px; margin:3px; }
+    #message { display:none; background:#ffd966; padding:10px; border-radius:8px; font-weight:bold; }
+    .animate { transition: all 0.3s ease; transform: scale(1.1); color: blue; }
+    #projects, #todo, #quiz, #calculator { display:none; margin-top:15px; padding:10px; border:2px solid #ccc; border-radius:8px; background:#fff8dc; }
+    #calc-display { width: 100%; padding:5px; margin-bottom:5px; }
+</style>
+</head>
+<body>
+
+<!-- Profile Section -->
+<img src="YOUR_IMAGE_URL_HERE" alt="Profile photo of Princess Jessica" id="profile-pic" loading="lazy" tabindex="0">
+<h1>Princess Jessica's Portfolio</h1>
+
+<!-- About Section -->
+<h2>About Me</h2>
+<p>Hello! I am learning web development and building my own games and apps.</p>
+
+<!-- Project Links -->
+<h2>My Projects</h2>
+<ul>
+    <li>Click Counter Game</li>
+    <li>To-Do List App</li>
+    <li>Quiz Game</li>
+    <li>Calculator</li>
+</ul>
+
+<!-- Contact Section -->
+<h2>Contact</h2>
+<p>Email: sj6687119@gmail.com</p>
+
+<!-- Welcome Button & Message -->
+<button onclick="showMessage()" tabindex="0">Say Hello</button>
+<p id="message" tabindex="0"></p>
+
+<!-- Hidden Project: Click Counter -->
+<div id="projects">
+    <h3>Click Counter Game</h3>
+    <p>Score: <span id="score">0</span></p>
+    <div id="score-buttons">
+        <button onclick="addScore(1)" tabindex="0">1</button>
+        <button onclick="addScore(2)" tabindex="0">2</button>
+        <button onclick="addScore(3)" tabindex="0">3</button>
+        <button onclick="addScore(4)" tabindex="0">4</button>
+        <button onclick="addScore(5)" tabindex="0">5</button>
+    </div>
+    <button onclick="resetScore()" tabindex="0">Reset</button>
+</div>
+
+<!-- Hidden Project: To-Do List -->
+<div id="todo">
+    <h3>To-Do List</h3>
+    <input type="text" id="todo-input" placeholder="Enter a task" tabindex="0"/>
+    <button onclick="addTodo()" tabindex="0">Add</button>
+    <ul id="todo-list"></ul>
+</div>
+
+<!-- Hidden Project: Quiz Game -->
+<div id="quiz">
+    <h3>Quiz Game</h3>
+    <p id="question"></p>
+    <div id="options"></div>
+    <p id="quiz-feedback"></p>
+    <button id="next-question" style="display:none;" tabindex="0">Next Question</button>
+</div>
+
+<!-- Hidden Project: Calculator -->
+<div id="calculator">
+    <h3>Calculator</h3>
+    <input type="text" id="calc-display" readonly tabindex="0">
+    <div id="calc-buttons">
+        <button onclick="press('1')" tabindex="0">1</button>
+        <button onclick="press('2')" tabindex="0">2</button>
+        <button onclick="press('3')" tabindex="0">3</button>
+        <button onclick="press('+')" tabindex="0">+</button><br>
+        <button onclick="press('4')" tabindex="0">4</button>
+        <button onclick="press('5')" tabindex="0">5</button>
+        <button onclick="press('6')" tabindex="0">6</button>
+        <button onclick="press('-')" tabindex="0">-</button><br>
+        <button onclick="press('7')" tabindex="0">7</button>
+        <button onclick="press('8')" tabindex="0">8</button>
+        <button onclick="press('9')" tabindex="0">9</button>
+        <button onclick="press('*')" tabindex="0">*</button><br>
+        <button onclick="press('0')" tabindex="0">0</button>
+        <button onclick="press('C')" tabindex="0">C</button>
+        <button onclick="press('=')" tabindex="0">=</button>
+        <button onclick="press('/')" tabindex="0">/</button>
+    </div>
+</div>
+
+<script>
+// Show projects & welcome message
+function showMessage() {
+    document.getElementById('projects').style.display='block';
+    document.getElementById('todo').style.display='block';
+    document.getElementById('quiz').style.display='block';
+    document.getElementById('calculator').style.display='block';
+
+    const msg=document.getElementById('message');
+    msg.style.display='block';
+    msg.innerText='Hello! Welcome to my portfolio!';
+    setTimeout(()=>{msg.style.display='none';},3000);
+}
+
+// Click Counter
+let score=0;
+function addScore(num){
+    score+=num;
+    const el=document.getElementById('score');
+    el.innerText=score;
+    el.classList.add('animate');
+    setTimeout(()=>el.classList.remove('animate'),300);
+}
+function resetScore(){
+    score=0;
+    document.getElementById('score').innerText=score;
+}
+
+// To-Do List
+function addTodo(){
+    const input=document.getElementById('todo-input');
+    const list=document.getElementById('todo-list');
+    if(!input.value.trim()) return;
+    const li=document.createElement('li');
+    li.innerText=input.value;
+    li.addEventListener('click',()=>li.remove());
+    list.appendChild(li);
+    input.value='';
+}
+
+// Quiz
+const quizQuestions=[
+    {question:'What is 2+2?', options:['3','4','5'], answer:'4'},
+    {question:'Which language is used for web development?', options:['HTML','Python','C++'], answer:'HTML'},
+    {question:'What color is the sky?', options:['Blue','Green','Red'], answer:'Blue'}
+];
+let currentQuestion=0;
+function showQuizQuestion(){
+    const qEl=document.getElementById('question');
+    const oDiv=document.getElementById('options');
+    const fEl=document.getElementById('quiz-feedback');
+    const nextBtn=document.getElementById('next-question');
+    if(currentQuestion>=quizQuestions.length){
+        qEl.innerText='Quiz Completed!';
+        oDiv.innerHTML='';
+        fEl.innerText='';
+        nextBtn.style.display='none';
+        return;
+    }
+    const q=quizQuestions[currentQuestion];
+    qEl.innerText=q.question;
+    oDiv.innerHTML='';
+    fEl.innerText='';
+    nextBtn.style.display='none';
+    q.options.forEach(opt=>{
+        const btn=document.createElement('button');
+        btn.innerText=opt;
+        btn.className='quiz-option';
+        btn.onclick=()=>checkAnswer(opt);
+        oDiv.appendChild(btn);
+    });
+}
+function checkAnswer(selected){
+    const q=quizQuestions[currentQuestion];
+    const fEl=document.getElementById('quiz-feedback');
+    const nextBtn=document.getElementById('next-question');
+    if(selected===q.answer){
+        fEl.innerText='Correct! ✔️';
+        fEl.style.color='green';
+        addScore(10);
+    } else {
+        fEl.innerText=`Wrong ❌ (Answer: ${q.answer})`;
+        fEl.style.color='red';
+    }
+    nextBtn.style.display='inline-block';
+}
+document.getElementById('next-question').onclick=()=>{
+    currentQuestion++;
+    showQuizQuestion();
+}
+showQuizQuestion(); // load first quiz question
+
+// Calculator
+let calcInput='';
+function press(v){
+    const display=document.getElementById('calc-display');
+    if(v==='C'){calcInput=''; display.value='';}
+    else if(v==='='){try{display.value=Function(`'use strict';return(${calcInput})`)(); calcInput=display.value;}catch{display.value='Error'; calcInput='';}}
+    else{calcInput+=v; display.value=calcInput;}
+}
+</script>
+
+</body>
+</html>
